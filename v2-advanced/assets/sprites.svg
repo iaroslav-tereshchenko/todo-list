@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" display="none">
+    <symbol width="20" height="20" stroke="currentColor" viewBox="0 0 20 20" id="cross-icon">
+        <line x1="0" y1="0" x2="20" y2="20" stroke-width="3"/>
+        <line x1="0" y1="20" x2="20" y2="0" stroke-width="3"/>
+    </symbol>
+</svg>

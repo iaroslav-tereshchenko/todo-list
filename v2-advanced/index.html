@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="script.js" type="module"></script>
+    <link rel="stylesheet" href="styles.css">
+    <title>TODO list advanced</title>
+</head>
+<body>
+    <header class="header">
+        <h1>todo app</h1>
+    </header>
+
+    <main>
+        <section class="add-todo-container">
+            <input type="text" placeholder="TODO" class="add-todo-input" data-add-todo-input>
+            <button class="add-todo-btn" data-add-todo-btn>add TODO</button>
+        </section>
+
+        <section class="search-todo-container">
+            <input type="text" class="search-todo-input" data-search-todo-input>
+        </section>
+
+        <section class="todo-list-container" data-todo-list></section>
+    </main>
+
+    <template data-todo-template>
+        <div class="todo">
+            <input type="checkbox" class="todo-checkbox" data-todo-checkbox>
+            <div class="todo-info">
+                <p class="todo-text" data-todo-text></p>
+                <span class="todo-creation-date" data-todo-creation-date></span>
+            </div>
+            <button class="todo-remove-btn" data-todo-remove-btn>
+                <svg>
+                    <use href="assets/sprites.svg#cross-icon"/>
+                </svg>
+            </button>   
+        </div>
+    </template>
+    
+</body>
+</html>

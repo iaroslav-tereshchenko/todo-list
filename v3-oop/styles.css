@@ -1,0 +1,119 @@
+:root {
+    --accent-color: rgba(63, 94, 251, 0.5);
+    --accent-color-dim: rgba(63, 94, 251, 0.3);
+    --accent-color-bright: rgba(63, 94, 251, 1);
+
+}
+
+* {
+    box-sizing: border-box;
+}
+
+h1,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    padding: 45px 1rem;
+    min-height: 100vh;
+    background: radial-gradient(circle, rgba(63, 94, 251, 0.5) 0%, rgba(252, 70, 107, 0.5) 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+
+.app-title {
+    margin: 0 0 1em;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 45px;
+    font-weight: 600;
+    color: azure;
+}
+
+.container {
+    margin: 0 auto;
+    width: min(100%, 400px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1em;
+}
+
+.add-todo-input {
+    padding: 0 10px;
+    height: 2rem;
+    width: 100%;
+    background: unset;
+    color: azure;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    outline: 2px solid var(--accent-color);
+    transition: box-shadow .22s;
+
+    &::placeholder {
+        color: azure;
+        font-size: 1rem;
+        font-style: italic;
+    }
+
+    &:focus-visible {
+        box-shadow: 0 0 15px 5px var(--accent-color), inset 0 0 15px 5px var(--accent-color);
+    }
+}
+
+.todos-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+
+}
+
+.todo-item {
+    color: azure;
+    padding: 0 10px;
+    height: 2rem;
+    width: 100%;
+    border: 1px solid azure;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: box-shadow .22s;
+
+    span {
+        user-select: none;
+        pointer-events: none;
+    }
+
+    &:hover {
+        border: 2px solid var(--accent-color);
+        box-shadow: 0 0 15px 5px var(--accent-color), inset 0 0 15px 5px var(--accent-color);
+    }
+
+    &.completed {
+        background-color: rgba(54, 224, 68, 0.5);
+    }
+
+    &.completed > span {
+        text-decoration: line-through;
+    }
+}
+
+
+
+.remove-btn {
+    background-color: azure;
+    border-radius: 5px;
+    border: none;
+    color: var(--accent-color-bright);
+
+    &:disabled {
+        background-color: ghostwhite;
+        color: var(--accent-color-dim);
+    }
+}
