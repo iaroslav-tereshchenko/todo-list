@@ -3,10 +3,10 @@ import { saveToLocalStorage, getFromLocalStorage, normailiseDate } from "./utili
 const addTodoInput = document.querySelector("[data-add-todo-input]");
 const addTodoButton = document.querySelector("[data-add-todo-btn]");
 const todoListContainer = document.querySelector("[data-todo-list]");
-const todoTemplate = document.querySelector("[data-todo-template]")
+const todoTemplate = document.querySelector("[data-todo-template]");
 const searchTodoInput = document.querySelector("[data-search-todo-input]");
 
-let todoList = getFromLocalStorage('todoList');
+let todoList = getFromLocalStorage("todos-v2");
 let filteredTodoList = [];
 
 addTodoButton.addEventListener("click", () => {
@@ -15,25 +15,25 @@ addTodoButton.addEventListener("click", () => {
             id: Date.now(),
             text: addTodoInput.value,
             createdAt: normailiseDate(new Date()),
-            isDone: false
+            isDone: false,
         });
         addTodoInput.value = "";
 
-        saveToLocalStorage('todoList', todoList);
+        saveToLocalStorage("todos-v2", todoList);
         renderTodos();
     }
-})
+});
 
 addTodoInput.addEventListener("input", () => {
     if (addTodoInput.value.trim()) {
         searchTodoInput.value = "";
         renderTodos();
     }
-})
+});
 
 searchTodoInput.addEventListener("input", () => {
     renderTodos();
-})
+});
 
 const createTodoLayout = (todo) => {
     const todoElement = document.importNode(todoTemplate.content, true);
@@ -53,41 +53,41 @@ const createTodoLayout = (todo) => {
                 t.isDone = e.target.checked;
             }
             return t;
-        })
-        saveToLocalStorage('todoList', todoList);
+        });
+        saveToLocalStorage("todos-v2", todoList);
         renderTodos();
-    })
+    });
 
     removeBtn.addEventListener("click", () => {
         todoList = todoList.filter((t) => {
             if (todo.id !== t.id) {
                 return t;
             }
-        })
-        saveToLocalStorage('todoList', todoList);
+        });
+        saveToLocalStorage("todos-v2", todoList);
         renderTodos();
-    })
+    });
 
-    return todoElement
-}
+    return todoElement;
+};
 
 const renderTodos = () => {
     todoListContainer.innerHTML = "";
 
     if (todoList.length === 0) {
-        todoListContainer.innerHTML = "<h3 style=\"margin: 0 auto\">There are no todos yet...<\h3>";
+        todoListContainer.innerHTML = '<h3 style="margin: 0 auto">There are no todos yet...</h3>';
         return;
     }
 
-    if (searchTodoInput.length !== 0) {
+    if (searchTodoInput.value.trim() !== "") {
         filteredTodoList = todoList.filter((todo) => {
             if (todo.text.includes(searchTodoInput.value)) {
                 return todo;
             }
-        })
+        });
 
         if (filteredTodoList.length === 0) {
-            todoListContainer.innerHTML = "<h3 style=\"margin: 0 auto\">There are no todos found...<\h3>";
+            todoListContainer.innerHTML = '<h3 style="margin: 0 auto">There are no todos found...<\h3>';
             return;
         }
 
@@ -102,6 +102,6 @@ const renderTodos = () => {
         const todoElement = createTodoLayout(todo);
         todoListContainer.append(todoElement);
     }
-}
+};
 
 renderTodos();

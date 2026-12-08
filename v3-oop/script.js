@@ -24,7 +24,7 @@ class DOM {
             if (className) {
                 elem.classList.add(className);
             }
-        })
+        });
         return elem;
     }
 }
@@ -48,15 +48,15 @@ class LocalStorage {
 
 class TodoApp {
     dom = new DOM();
-    storage = new LocalStorage("todos");
+    storage = new LocalStorage("todos-v3");
 
     constructor() {
-        this.todoList = this.storage.getItem()
+        this.todoList = this.storage.getItem();
         this.addTodoInput = this.dom.getElementByDataAttribute("data-add-todo-input");
         this.todosContainer = this.dom.getElementByDataAttribute("data-todos-container");
 
         this.bindEvents();
-        this.render()
+        this.render();
     }
 
     bindEvents() {
@@ -65,7 +65,7 @@ class TodoApp {
                 this.addTodo(this.addTodoInput.value);
                 this.addTodoInput.value = "";
             }
-        })
+        });
 
         this.todosContainer.addEventListener("click", (e) => {
             if (e.target.classList.contains("remove-btn")) {
@@ -73,7 +73,7 @@ class TodoApp {
             } else {
                 this.toggleTodo(Number(e.target.dataset.id));
             }
-        })
+        });
     }
 
     addTodo(text) {
@@ -82,7 +82,6 @@ class TodoApp {
         this.todoList.push(newTodo);
         this.storage.setItem(this.todoList);
         this.render();
-
     }
 
     removeTodo(id) {
@@ -108,14 +107,14 @@ class TodoApp {
             const elem = this.dom.createElement("div", "", "todo-item", "todo-item-red", todo.completed ? "completed" : "");
             elem.dataset.id = todo.id;
             const span = this.dom.createElement("span", todo.text);
-            const removeButton = this.dom.createElement("button", "remove", "remove-btn")
+            const removeButton = this.dom.createElement("button", "remove", "remove-btn");
             removeButton.dataset.id = todo.id;
             removeButton.disabled = !todo.completed;
 
             elem.appendChild(span);
             elem.appendChild(removeButton);
             this.todosContainer.appendChild(elem);
-        })
+        });
     }
 }
 

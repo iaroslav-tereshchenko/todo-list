@@ -1,16 +1,16 @@
-import { saveToLocalStorage, getFromLocalStorage} from "./localStorage.js";
+import { saveToLocalStorage, getFromLocalStorage } from "./localStorage.js";
 
 const textField = document.querySelector("[data-text-field]");
 const addButton = document.querySelector("[data-add-todo]");
 const container = document.querySelector("[data-todo-container]");
 
-let todos = getFromLocalStorage("todos") || [];
+let todos = getFromLocalStorage("todos-v1") || [];
 
 const createElement = (type, text) => {
     const elem = document.createElement(type);
     elem.textContent = text;
     return elem;
-}
+};
 
 const render = () => {
     container.innerHTML = "";
@@ -20,23 +20,22 @@ const render = () => {
         const deleteButton = createElement("button", "❌");
         deleteButton.addEventListener("click", () => {
             todos.splice(index, 1);
-            saveToLocalStorage("todos", todos);
+            saveToLocalStorage("todos-v1", todos);
             render();
-        })
+        });
         todo.append(deleteButton);
         container.prepend(todo);
-    })
-
-}
+    });
+};
 
 addButton.addEventListener("click", () => {
     if (textField.value.trim()) {
         todos.push(textField.value);
         textField.value = "";
 
-        saveToLocalStorage("todos", todos);
+        saveToLocalStorage("todos-v1", todos);
         render();
     }
-})
+});
 
-render()
+render();
